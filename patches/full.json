@@ -1,0 +1,237 @@
+{
+ "src/atlas.rs": [
+  "src/atlas.rs",
+  "52a12bb66c2b07651b67dd94171b798c1431d293dde96366e687bdcef368ef29",
+  "a66ed579bb75141689da69487998ebe381a1365a4f83e699285671e1e49cf5d8",
+  [
+   [
+    13,
+    14,
+    [
+     "pub const SCALE: f64 = 1.5;\n"
+    ]
+   ]
+  ]
+ ],
+ "src/atlas/campaign/convert.rs": [
+  "src/atlas/campaign/convert.rs",
+  "37567a55b51f22da269af0c64bb36559f10d3c193a8bf001176994f816159291",
+  "c7e54333e180b9bd2ca6b5c2cef14b12f6563b2d1539391cf0d458e6130e1494",
+  [
+   [
+    26,
+    27,
+    [
+     "const THEATRE_NAMES: [(&str, &str); 3] = [(\"america\", \"1\"), (\"europe\", \"1244818741\"), (\"india\", \"3\")];\n"
+    ]
+   ],
+   [
+    247,
+    248,
+    [
+     "        Ok(RegionCtx { key: str_at(children, if children[0].name()==Some(\"LINE_OF_SIGHT\"){1}else{0})?.to_string(), hint, charts: BTreeSet::new() })\n"
+    ]
+   ],
+   [
+    851,
+    851,
+    [
+     "    pub fn shroud(&self,node:&Node)->Result<Node>{\n",
+     "        let t=Tree::parse(node)?;\n",
+     "        if t.root==Cell::Leaf(0,0){return Ok(node.clone())}\n",
+     "        let r=self.vis.resample(&t.root,t.span,t.w,t.h,[0,0,t.w,t.h])?;\n",
+     "        let dst=r.dest.ok_or_else(||anyhow::anyhow!(\"shroud lost\"))?;\n",
+     "        Ok(Tree{root:encode_window(&dst,r.origin[0],r.origin[1],t.span),..t}.to_node())\n",
+     "    }\n"
+    ]
+   ],
+   [
+    852,
+    852,
+    [
+     "        // NTW-specific records inspected separately in the binary migration pass\n",
+     "        if matches!(pname,\"CAI_BDIM_COMPLEX_EMBARK_TO\"|\"CAI_BDIM_MOVE_TO_POSITION\"|\"CAI_BDIM_OCCUPY_GARRISONABLE_SH\"|\"CAI_BDIM_SIEGE_SH\"|\"CAI_BDIM_SPLIT\"|\"CAI_BDIM_WAIT_HERE\"|\"CAI_BDI_COMPONENT_PROPERTY_SET\"|\"CAI_BDI_RECRUITMENT_NEW_FORCE_OF_OR_REINFORCE_TO_STRENGTH\"|\"CAI_BDI_UNIT_RECRUITMENT_NEW\"|\"CAI_BUILDING_AVAILABILITY_ANALYSIS_INFO\"|\"CAI_SEA_GRID_CELL_VALUE_TOTALS\"|\"CAI_TRADE_ROUTE_POI_RAID_ANALYSIS\"|\"DOMESTIC_TRADE_ROUTE\"|\"FAMOUS_BATTLE_INFO\"|\"INTERNATIONAL_TRADE_ROUTE\"|\"OBSTACLE\"|\"AUTO_GENERATOR_INPUT\"|\"BATTLE_SETUP_ALLIANCE\"|\"BATTLE_SETUP_DEPLOYMENT_AREA\"|\"BATTLE_SETUP_INFO\"|\"BATTLE_SETUP_UNIT\"|\"CAI_BASIC_FACTION_ABSOLUTE_ANALYSIS\"|\"CAI_BASIC_REGION_GROUP_ANALYSIS\"|\"CAI_BORDER_PATROL_ANALYSIS_AREA_SPECIFIC\"|\"CAI_BORDER_PATROL_POINT\"|\"CAI_HLPP_INFO\"|\"CAI_RPTA_EXTERNAL_TRANSITION\"|\"CAI_RPTA_INTERNAL_TRANSITION\"|\"CAI_TAS_ANALYSIS\"|\"CAMPAIGN_MISSION\"|\"CHARACTER\"|\"DEPLOYMENT_AREA_POINTS[]\"|\"DIPLOMACY_RELATIONSHIP\"|\"FACTION\"|\"FACTION_ECONOMICS\"|\"PENDING_BATTLE\"|\"PENDING_BATTLE_FACTION\"|\"PENDING_BATTLE_PARTICIPANT\"|\"RECRUITMENT_ITEM\"){return Ok(())}\n"
+    ]
+   ],
+   [
+    860,
+    861,
+    [
+     "                    || (pname==\"REGION\" && at==5 && items[0].name()==Some(\"LINE_OF_SIGHT\")) || KNOWN_I32_IDS.contains(&(pname, at));\n"
+    ]
+   ],
+   [
+    910,
+    913,
+    [
+     "                if !is_empty_u32_array(node.children()?,12){bump(&mut self.counts,\"NTW.paths\",1);}\n"
+    ]
+   ],
+   [
+    975,
+    976,
+    [
+     "                if parent != Some(\"CAMPAIGN_SHROUD\") {\n"
+    ]
+   ],
+   [
+    978,
+    979,
+    [
+     "                *node=self.shroud(node)?; bump(&mut self.counts,\"NTW.shroud\",1);\n"
+    ]
+   ],
+   [
+    983,
+    984,
+    [
+     "                if pname!=\"CHARACTER_OBSTACLE[]\" && !node.items()?.is_empty() {\n"
+    ]
+   ],
+   [
+    1043,
+    1044,
+    [
+     "    let mut seen=std::collections::BTreeSet::new();for p in problems.iter().filter(|p|seen.insert((p.at.clone(),p.detail.clone()))).take(100) {\n"
+    ]
+   ],
+   [
+    1292,
+    1292,
+    [
+     "\n"
+    ]
+   ]
+  ]
+ ],
+ "src/atlas/campaign/script.rs": [
+  "src/atlas/campaign/script.rs",
+  "c67629ff21f5e1f3c7e2b8943a89eb93b4e17ffed02d20b4f03a5aa0df6c91fd",
+  "9445bc5aabb25c497b36881e30af0c3d4b70535bc2aa06eb576fe577631b9b51",
+  [
+   [
+    78,
+    112,
+    [
+     "    let mut counts=BTreeMap::new();\n",
+     "    let mut out=String::new();\n",
+     "    let mut n=0;let mut pan=false;\n",
+     "    let re=Regex::new(r#\"(?P<lead>SetCameraTargetInstant\\(|show_message_event\\(\"[^\"]+\",\\s*|\\{\\s*)(?P<x>-?[\\d.]+),\\s*(?P<y>-?[\\d.]+)\"#)?;\n",
+     "    for line in source.split_inclusive('\\n'){\n",
+     "        if line.contains(\"ScrollCamera(\"){pan=true;}\n",
+     "        if pan || line.contains(\"SetCameraTargetInstant(\")||line.contains(\"show_message_event(\"){\n",
+     "            let mut last=0;\n",
+     "            for m in re.captures_iter(line){\n",
+     "                let x:f64=m[\"x\"].parse()?;let y:f64=m[\"y\"].parse()?;\n",
+     "                let q=plan.xy([x,y],&plan.charts[0]);\n",
+     "                ensure!(Plan::contains(plan.world,q),\"camera out of range {q:?}\");\n",
+     "                out.push_str(&line[last..m.name(\"x\").unwrap().start()]);out.push_str(&format!(\"{:.5}, {:.5}\",q[0],q[1]));last=m.get(0).unwrap().end();\n",
+     "                *counts.entry(if pan{\"pan\"}else if line.contains(\"show_message_event\"){\"event\"}else{\"target\"}).or_insert(0)+=1;n+=1;\n",
+     "            }\n",
+     "            out.push_str(&line[last..]);if line.contains(')'){pan=false;}\n",
+     "        }else{out.push_str(line);}\n"
+    ]
+   ],
+   [
+    113,
+    135,
+    [
+     "    ensure!(n>0 && !pan && !source.contains(\"set_map_bounds(\"));\n",
+     "    Ok((out,json!({\"counts\":counts,\"bounds\":[src_bounds,new_bounds]})))\n"
+    ]
+   ]
+  ]
+ ],
+ "src/atlas/campaign/verify.rs": [
+  "src/atlas/campaign/verify.rs",
+  "8e323fcf50e0b29a7253809d7e460abb661b4b93324519c9b0136aacf228a164",
+  "ccc46b426e63088ce99f66eedf94f7136e6b3ab0a5cf8546279cc09171c88870",
+  [
+   [
+    99,
+    100,
+    [
+     "                        if self.c.shroud(a).as_ref().ok()!=Some(b) {\n"
+    ]
+   ]
+  ]
+ ],
+ "src/atlas/geography/assemble.rs": [
+  "src/atlas/geography/assemble.rs",
+  "9fc012e69020c6b9b4d441d64138eb0ff60ea474437bc1b0a879ad93786f2007",
+  "f5dcfda5b0b92bc1e9b7e51c7ce94bb09550a5ff946d70db2c384b7e0aa582cd",
+  [
+   [
+    526,
+    527,
+    [
+     "                    copy = stock_group_ok(ctx, src, faces, sset, ci)? && faces.chunks_exact(3).all(|t| {let [a,b,c]=[0,1,2].map(|j|ctx.oxy(ci,src.v[t[j] as usize]).map(f64::from));(b[0]-a[0])*(c[1]-a[1]) < (b[1]-a[1])*(c[0]-a[0])});\n"
+    ]
+   ],
+   [
+    720,
+    720,
+    [
+     "\n"
+    ]
+   ]
+  ]
+ ],
+ "src/atlas/geography/regions.rs": [
+  "src/atlas/geography/regions.rs",
+  "7df8106ffefeb8cb06ac98693a31239ee0bc3630781587ea36b434a960c8ff1d",
+  "d1aea9a0e985ab3d4c7a344d3fcb341a0734a1dfdf3cca14082e4bba9ffb393b",
+  [
+   [
+    155,
+    156,
+    [
+     "        let t = if tk==0 && ctx.plan.charts.len()==1 {ctx.plan.charts[0].theatres[0].clone()} else {tk.to_string()};\n"
+    ]
+   ],
+   [
+    401,
+    401,
+    [
+     "\n"
+    ]
+   ]
+  ]
+ ],
+ "src/atlas/geography/navigation/pathfinding.rs": [
+  "src/atlas/geography/navigation/pathfinding.rs",
+  "1d80dd84f71e59ebf97437361d3a65ff0c5d8bf0fc7c5f53a7c55a3e77901b34",
+  "d8be16998be07cc0a3f1d45d42236a0aac7806128c7eaf37b1032465511eb5ed",
+  [
+   [
+    149,
+    151,
+    [
+     "    if n_areas != 1 {\n",
+     "        bail!(\"expected 1 pathfinding area, found {n_areas}\");\n"
+    ]
+   ],
+   [
+    441,
+    441,
+    [
+     "\n"
+    ]
+   ]
+  ]
+ ],
+ "assets/policy/connected_atlas.json": [
+  "assets/policy/connected_atlas.json",
+  "970fa19f700c4e9384fc764a9a20a5ca465e7db5d78dce53c291f6ee61a326c4",
+  "e1e7a20dd9044d736cb381a9d726882d90b86f0e628941ea781daa11fe635ad4",
+  [
+   [
+    0,
+    19,
+    [
+     "{\"format\": 1, \"scale\": 1.5, \"fixed_bits\": 20, \"source_fixed_bits\": 20, \"supertexture_levels\": 6, \"world\": [[-640, -320], [640, 320]], \"source_world\": [[-640, -320], [640, 320]], \"charts\": [{\"key\": \"europe\", \"theatres\": [\"1244818741\"], \"theatre_rects\": {\"1244818741\": [[-410, -190], [340, 195]]}, \"crop_rects\": [[[-440, -200], [360, 200]]], \"offset\": [53, -5]}], \"background_region\": {\"key\": \"eur_map_west\", \"source_area\": 9, \"geometry_kind\": \"atlas_void\"}, \"interior_point_window\": [[-682.0, -639.0], [682.0, 639.0]]}"
+    ]
+   ]
+  ]
+ ]
+}
