@@ -1,0 +1,13 @@
+**/target/
+**/__pycache__/
+*.save
+*.pack
+*.esf
+*.zip
+*.exe
+*.dll
+*.env
+outputs/
+work/*
+!work/*.py
+!work/read150.txt
